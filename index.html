@@ -4,96 +4,181 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Filament Numune Etiketleri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f4f5f7;color:#111}
-header{background:#111;color:#fff;padding:22px 28px;display:flex;align-items:center;justify-content:space-between}
-header h1{font-size:20px;margin:0}header span{font-size:12px;color:#aaa}
-.wrap{max-width:1180px;margin:28px auto;padding:0 18px}.grid{display:grid;grid-template-columns:360px 1fr;gap:20px}
-.card{background:#fff;border:1px solid #ddd;border-radius:16px;padding:20px;box-shadow:0 4px 18px #00000008}
-h2{font-size:16px;margin:0 0 15px}.muted{color:#666;font-size:13px}.step{display:flex;gap:10px;align-items:center;margin-bottom:15px}
-.step b{width:27px;height:27px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-size:12px}
-button,.filebtn{border:0;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer}
-.primary{background:#111;color:#fff}.secondary{background:#eee;color:#111}.danger{background:#fee;color:#b00}
-input[type=file]{display:none}.filebtn{display:inline-block;background:#111;color:#fff}
-input[type=text]{width:100%;padding:10px;border:1px solid #ccc;border-radius:9px}
-.row{display:flex;gap:8px}.row>*{flex:1}.row input,.row select{min-width:0}
-.brand{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid #eee;border-radius:10px;margin-top:8px}
-.brand img{width:36px;height:36px;object-fit:contain;background:#fff}.brand .x{margin-left:auto}
-.brand-list{max-height:230px;overflow:auto}
-.previewWrap{background:#ddd;border-radius:12px;padding:20px;overflow:auto;max-height:75vh}.previewPages{display:flex;flex-direction:column;align-items:center;gap:28px;width:100%}
-.page{box-sizing:border-box;width:100mm;height:100mm;background:#fff;margin:auto;display:grid;grid-template-columns:44mm 44mm;grid-template-rows:32mm 32mm;column-gap:6mm;row-gap:10mm;align-content:start;justify-content:start;padding:9mm 0 0 5mm;box-shadow:0 8px 25px #0002}
-.label{box-sizing:border-box;width:44mm;height:32mm;position:relative;flex:0 0 44mm;background:#fff}
-.label .labelSvg{display:block;width:44mm;height:32mm}
-.logo{display:block;height:9mm;width:36mm;max-width:36mm;object-fit:contain;object-position:left center;filter:none}
+:root{
+ --mat:#12574f;--mat-deep:#0c423c;--mark:#ffcf3f;--mark-deep:#f2b90f;
+ --ink:#12302c;--soft:#52706b;--line:#cbd8d5;--shell:#e6edeb;--paper:#fff;--bad:#b3261e;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--shell);color:var(--ink);font:400 15px/1.5 Archivo,"Segoe UI",system-ui,sans-serif}
+h1,h2,p{margin:0}
+h1{font-size:24px;line-height:1.15;font-weight:750;font-stretch:118%;letter-spacing:-.01em}
+h2{font-size:18px;line-height:1.25;font-weight:700;font-stretch:108%}
+.hint{color:var(--soft);font-size:14px}
+.app{display:grid;grid-template-columns:392px minmax(0,1fr);min-height:100vh}
 
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.actions button{min-width:170px}
-.table{width:100%;border-collapse:collapse;font-size:12px;margin-top:12px}.table th,.table td{border-bottom:1px solid #eee;padding:8px;text-align:left}
-.notice{padding:10px 12px;background:#f7f7f7;border-radius:9px;font-size:12px;margin-top:10px}
-.modal{position:fixed;inset:0;background:#0007;display:none;align-items:center;justify-content:center;padding:20px;z-index:5}.modal.open{display:flex}.modalbox{background:#fff;border-radius:16px;padding:20px;max-width:600px;width:100%;max-height:85vh;overflow:auto}
-select{padding:9px;border:1px solid #ccc;border-radius:8px;width:100%}
-@media(max-width:850px){.grid{grid-template-columns:1fr}.page{transform:scale(.85);transform-origin:top center;margin-bottom:-15mm}}
+/* Sol panel */
+.panel{background:var(--paper);padding:28px 26px 36px}
+.panel header{margin-bottom:26px}
+.panel header .hint{margin-top:6px}
+.panel section+section{margin-top:28px;padding-top:26px;border-top:1px solid var(--line)}
+.panel section>.hint{margin-top:3px}
+
+button,.pick{font:inherit;font-weight:650;border:1px solid transparent;border-radius:6px;min-height:42px;padding:9px 15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.solid{background:var(--ink);color:#fff}.solid:hover{background:var(--mat)}
+.plain{background:transparent;color:var(--ink);border-color:var(--line)}.plain:hover{border-color:var(--ink)}
+.link{background:none;padding:4px 0;min-height:32px;color:var(--mat);text-decoration:underline;text-underline-offset:3px;font-weight:550;font-size:14px}.link:hover{color:var(--ink)}
+.wide{width:100%}
+button:disabled{opacity:.6;cursor:progress}
+:focus-visible,.pick:focus-within,.drop:focus-within{outline:3px solid var(--mark-deep);outline-offset:2px}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+label.field{display:block;font-size:14px;font-weight:600}
+label.field small{font-weight:400;font-size:13px;color:var(--soft)}
+input[type=text],select{font:inherit;font-weight:400;width:100%;min-height:42px;margin-top:4px;padding:8px 11px;color:var(--ink);background:#fff;border:1px solid #9fb4b0;border-radius:6px}
+input[type=text]:hover,select:hover{border-color:var(--ink)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.fields>*{min-width:0}.fields .full{grid-column:1/-1}
+
+/* Etiket ekleme: Excel / elle */
+.tabs{display:flex;margin:14px 0 0;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--soft);margin-bottom:-1px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--mark-deep)}
+[role=tabpanel]{padding-top:16px}[hidden]{display:none!important}
+.drop{position:relative;display:block;padding:24px 18px;text-align:center;border:2px dashed #8fa9a4;border-radius:6px;cursor:pointer}
+.drop:hover,.drop.over{border-color:var(--mat);background:#eef5f3}
+.drop strong{display:block;font-size:16px}
+.drop span{display:block;color:var(--soft);font-size:14px;overflow-wrap:anywhere}
+
+/* Logolar */
+.brand-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;max-height:330px;overflow:auto}
+.brand{position:relative;border:1px solid var(--line);border-radius:6px;padding:10px 10px 7px;min-width:0}
+.brand img{display:block;width:100%;height:38px;object-fit:contain}
+.brand span{display:block;margin-top:5px;font-size:13px;color:var(--soft);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand button,.label button{position:absolute;top:3px;right:3px;width:28px;min-height:28px;padding:0;font-size:18px;line-height:1;background:#fff;color:var(--bad);border-color:var(--line);opacity:0}
+.brand:hover button,.brand:focus-within button,.label:hover button,.label:focus-within button{opacity:1}
+.brand button:hover,.label button:hover{background:var(--bad);color:#fff}
+@media(hover:none){.brand button,.label button{opacity:1}}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:650;min-height:32px}
+
+/* Kesim matı: 1 kare = 10 mm */
+.mat{position:relative;background-color:var(--mat);color:#fff;
+ background-image:linear-gradient(#ffffff2b 1px,transparent 1px),linear-gradient(90deg,#ffffff2b 1px,transparent 1px),linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);
+ background-size:50mm 50mm,50mm 50mm,10mm 10mm,10mm 10mm}
+.bar{position:sticky;top:0;z-index:2;background:var(--mat-deep)}
+.tools{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap;padding:16px 24px}
+.tools .info{flex:1 1 230px;min-width:0}
+#count{font-size:18px;font-weight:700;font-stretch:108%;line-height:1.25}
+#status{font-size:14px;color:#cfe3df}
+.tools .plain{color:#fff;border-color:#ffffff66}.tools .plain:hover{border-color:#fff;background:#ffffff14}
+.go{background:var(--mark);color:var(--ink);padding-inline:22px}.go:hover{background:#ffdb6b}
+.ruler{display:flex;height:20px;overflow:hidden;color:var(--mark);
+ background:repeating-linear-gradient(90deg,var(--mark) 0 1px,transparent 1px 10mm) 0 100%/100% 12px no-repeat,repeating-linear-gradient(90deg,#ffcf3f99 0 1px,transparent 1px 1mm) 0 100%/100% 5px no-repeat}
+.ruler i{flex:0 0 10mm;font:600 11px/13px Archivo,sans-serif;padding-left:3px}
+.pages{display:flex;flex-wrap:wrap;justify-content:center;gap:10mm;padding:10mm 24px 20mm}
+.sheet{width:100mm;max-width:100%;container-type:inline-size}
+.sheet p{margin-top:8px;font-size:14px;color:#dcebe8;text-align:center}
+.page{width:100cqw;height:100cqw;background:#fff;display:grid;grid-template-columns:44cqw 44cqw;grid-template-rows:32cqw 32cqw;column-gap:6cqw;row-gap:10cqw;align-content:start;padding:9cqw 0 0 5cqw;box-shadow:0 2px 0 #00000040}
+.label{position:relative;width:44cqw;height:32cqw}
+.labelSvg{display:block;width:100%;height:100%}
+.empty .page{background:none;border:2px dashed #ffffff80;box-shadow:none;padding:calc(9cqw - 2px) 0 0 calc(5cqw - 2px)}
+.empty .page i{border:1px dashed #ffffff66}
+.empty .sheet p{font-size:16px;color:#fff;margin-top:14px}
+
+dialog{border:0;border-radius:8px;padding:24px;width:min(560px,calc(100vw - 32px));max-height:85vh;color:var(--ink)}
+dialog::backdrop{background:#0c423ccc}
+dialog h2+p{margin-top:4px}
+.map{padding:14px 0;border-bottom:1px solid var(--line)}
+.map>div{display:flex;gap:8px;align-items:center;margin-top:6px}.map select{margin:0;flex:1;min-width:0}
+.map .pick{position:relative;flex:0 1 auto;max-width:50%;overflow-wrap:anywhere}
+.end{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+
+#toast{position:fixed;z-index:9;left:50%;bottom:24px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);padding:12px 18px;background:var(--mark);color:var(--ink);font-weight:600;border-radius:6px;box-shadow:0 6px 20px #00000040}
+
+@media(max-width:900px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .panel{padding:22px 18px 28px}
+ .tools{padding:14px 18px}.tools .info{flex-basis:100%}.tools button{flex:1 1 auto;padding-inline:10px}
+ .brand-list{max-height:none}
+ .pages{padding-inline:16px}
+}
 </style>
 </head>
 <body>
-<header><h1>Filament Numune Etiketleri</h1><span>45 × 33 mm · 100 × 100 mm PDF</span></header>
-<div class="wrap">
-<div class="grid">
-<aside>
-<div class="card">
-<div class="step"><b>1</b><div><strong>Excel yükle</strong><div class="muted">Marka, ürün, renk, renk kodu ve link.</div></div></div>
-<label class="filebtn">Excel Seç<input id="excel" type="file" accept=".xlsx,.xls,.csv"></label>
-<div id="fileName" class="notice">Henüz Excel seçilmedi.</div>
-</div>
+<div class="app">
+<aside class="panel">
+ <header>
+  <h1>Filament numune etiketleri</h1>
+  <p class="hint">44 × 32 mm etiket. Her 100 × 100 mm sayfada dört tane.</p>
+ </header>
 
-<div class="card" style="margin-top:20px">
-<div class="step"><b>2</b><div><strong>Markalar / Logolar</strong><div class="muted">Bir kez kaydedilir, sonraki Excel'lerde otomatik kullanılır.</div></div></div>
-<div class="row"><input id="brandName" type="text" placeholder="Marka adı"><label class="filebtn" style="text-align:center">Logo yükle<input id="logoFile" type="file" accept="image/*"></label></div>
-<button class="primary" style="width:100%;margin-top:8px" onclick="saveBrand()">Markayı Kaydet</button>
-<div id="brandList" class="brand-list"></div><div class="notice">Bambu Lab, Elegoo, Creality, Ender, Filamix ve Flashforge logoları hazır gelir. Yüklediğiniz logolar otomatik siyah-beyaza dönüştürülür.</div>
-<button class="secondary" style="width:100%;margin-top:8px" onclick="restoreBuiltinLogos()">Hazır logoları geri yükle</button>
-</div>
+ <section aria-labelledby="hAdd">
+  <h2 id="hAdd">Etiket ekle</h2>
+  <div class="tabs" role="tablist" aria-label="Ekleme yöntemi">
+   <button role="tab" id="tabExcel" aria-controls="paneExcel" aria-selected="true">Excel'den</button>
+   <button role="tab" id="tabManual" aria-controls="paneManual" aria-selected="false" tabindex="-1">Elle</button>
+  </div>
+  <div role="tabpanel" id="paneExcel" aria-labelledby="tabExcel">
+   <label class="drop" id="drop"><strong>Excel dosyası seç</strong><span id="fileName">veya dosyayı buraya sürükleyin</span><input id="excel" type="file" accept=".xlsx,.xls,.csv"></label>
+   <p class="hint" style="margin-top:10px">Sütunlar: marka, ürün / seri, renk, renk kodu, ürün linki. Yeni dosya mevcut listenin yerine geçer.</p>
+   <button class="link" onclick="downloadTemplate()">Örnek Excel şablonunu indir</button>
+  </div>
+  <form role="tabpanel" id="paneManual" aria-labelledby="tabManual" hidden onsubmit="event.preventDefault();addManualLabel()">
+   <div class="fields" style="margin-top:0">
+    <label class="field">Marka<input id="manualBrand" type="text" list="brandNames" autocomplete="off"></label>
+    <label class="field">Ürün / seri<input id="manualProduct" type="text" autocomplete="off"></label>
+    <label class="field">Renk<input id="manualColor" type="text" autocomplete="off"></label>
+    <label class="field">Renk kodu <small>isteğe bağlı</small><input id="manualCode" type="text" autocomplete="off"></label>
+    <label class="field full">Ürün linki <small>QR kod için</small><input id="manualLink" type="text" inputmode="url" autocomplete="off"></label>
+    <label class="field full">Logo <small>marka kayıtlıysa kendiliğinden bulunur</small><select id="manualLogo"></select></label>
+    <button class="solid full">Etiketi ekle</button>
+   </div>
+   <datalist id="brandNames"></datalist>
+  </form>
+ </section>
 
-
-<div class="card" style="margin-top:20px">
-<div class="step"><b>3</b><div><strong>Manuel etiket oluştur</strong><div class="muted">Excel kullanmadan doğrudan ürün ekleyebilirsin.</div></div></div>
-<div class="row">
-<input id="manualBrand" type="text" placeholder="Marka">
-<input id="manualProduct" type="text" placeholder="Ürün / Seri">
-</div>
-<div class="row" style="margin-top:8px">
-<input id="manualColor" type="text" placeholder="Renk">
-<input id="manualCode" type="text" placeholder="Renk Kodu (opsiyonel)">
-</div>
-<input id="manualLink" type="text" placeholder="Ürün Linki (QR için)" style="margin-top:8px">
-<div class="row" style="margin-top:8px">
-<select id="manualLogo"><option value="">Kayıtlı logo seçin…</option></select>
-<button class="primary" onclick="addManualLabel()">Etikete Ekle</button>
-</div>
-<button class="secondary" style="width:100%;margin-top:8px" onclick="clearManualLabels()">Manuel listeyi temizle</button>
-</div>
-
-<div class="card" style="margin-top:20px">
-<div class="step"><b>4</b><div><strong>İşlem</strong><div class="muted">Excel sırası korunur.</div></div></div>
-<div id="status" class="notice">☁️ Firebase hazırlanıyor…</div>
-<div class="actions"><button class="secondary" onclick="preview()">Önizle</button><button id="pdfBtn" class="primary" onclick="createPDF()">🖨️ ETİKETLERİ OLUŞTUR</button></div>
-<button class="secondary" style="width:100%;margin-top:10px" onclick="downloadTemplate()">Excel şablonunu indir</button>
-</div>
+ <section aria-labelledby="hLogo">
+  <h2 id="hLogo">Marka logoları</h2>
+  <p class="hint">Marka adı eşleşince logo etikete kendiliğinden gelir.</p>
+  <div id="brandList" class="brand-list"></div>
+  <details>
+   <summary>Yeni logo ekle</summary>
+   <div class="fields" style="margin-top:8px">
+    <label class="field full">Marka adı<input id="brandName" type="text" autocomplete="off"></label>
+    <label class="pick plain full" style="position:relative"><span id="logoFileName">Logo görseli seç</span><input id="logoFile" type="file" accept="image/*"></label>
+    <button class="solid full" onclick="saveBrand()">Logoyu kaydet</button>
+   </div>
+   <p class="hint" style="margin-top:8px">Renkli logolar siyah beyaza çevrilir.</p>
+  </details>
+  <button class="link" onclick="restoreBuiltinLogos()">Hazır logoları geri yükle</button>
+ </section>
 </aside>
 
-<main>
-<div class="card">
-<h2>Önizleme</h2>
-<div class="muted" id="count">Henüz veri yok.</div>
-<div id="pages" class="previewPages" style="margin-top:18px"></div>
-</div>
+<main class="mat">
+ <div class="bar">
+  <div class="tools">
+   <div class="info"><h2 id="count">Henüz etiket yok</h2><div id="status" role="status">Firebase'e bağlanılıyor…</div></div>
+   <button class="plain" onclick="clearManualLabels()">Listeyi temizle</button>
+   <button class="plain" onclick="preview()">Önizlemeyi yenile</button>
+   <button id="pdfBtn" class="go" onclick="createPDF()">PDF oluştur</button>
+  </div>
+  <div class="ruler" id="ruler" aria-hidden="true"></div>
+ </div>
+ <div id="pages" class="pages"></div>
 </main>
 </div>
-</div>
 
-<div id="brandModal" class="modal"><div class="modalbox">
-<h2>Yeni marka eşleştirmeleri</h2><p class="muted">Kayıtlı olmayan markalar için logo seçin. Seçim tüm ilgili satırlara uygulanır.</p>
-<div id="mapping"></div><div class="actions"><button class="secondary" onclick="closeMapping()">Vazgeç</button><button class="primary" onclick="applyMappings()">Eşleştirmeleri Uygula</button></div>
-</div></div>
+<dialog id="brandModal" aria-labelledby="hMap">
+ <h2 id="hMap">Bu markaların logosu yok</h2>
+ <p class="hint">Kayıtlı bir logo seçin veya yeni görsel yükleyin. Seçiminiz o markanın bütün etiketlerine uygulanır.</p>
+ <div id="mapping"></div>
+ <div class="end"><button class="plain" onclick="closeMapping()">Vazgeç</button><button class="solid" onclick="applyMappings()">Logoları uygula</button></div>
+</dialog>
+<div id="toast" role="alert" hidden></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
@@ -114,6 +199,18 @@ const BRAND_ALIASES = {bambu:'bambulab', creality3d:'creality', elegoo3d:'elegoo
 let hiddenBuiltins = JSON.parse(localStorage.getItem('filamentHiddenBuiltins')||'[]');
 
 function setStatus(msg){document.getElementById('status').textContent=msg}
+let toastTimer;
+function notify(msg){
+ const t=document.getElementById('toast');t.textContent=msg;t.hidden=false;
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.hidden=true},5000);
+}
+function updateCount(){
+ document.getElementById('count').textContent=rows.length?`${rows.length} etiket, ${Math.ceil(rows.length/4)} sayfa`:'Henüz etiket yok';
+}
+function showEmpty(){
+ document.getElementById('pages').innerHTML='<div class="sheet empty-sheet"><div class="page"><i></i><i></i><i></i><i></i></div><p>Etiketleriniz burada görünecek. Excel dosyası seçin veya elle ekleyin.</p></div>';
+ document.getElementById('pages').classList.add('empty');updateCount();
+}
 // "BAMBU LAB", "BambuLab", "bambu-lab" ve "CREALITY" gibi yazımları aynı markaya eşler.
 function brandId(name){
  const id=norm(name).replace(/[^\p{L}\p{N}]/gu,'');
@@ -138,7 +235,7 @@ async function restoreBuiltinLogos(){
  saveBrands();
  rows.forEach(r=>{const k=findBrand(r.brand);if(k)r.logo=brands[k]});
  if(rows.length)preview();
- try{for(const key of changed)await firebaseBrandSave(key,brands[key]);setStatus('☁️ Hazır logolar yüklendi ve Firebase\'e kaydedildi.')}
+ try{for(const key of changed)await firebaseBrandSave(key,brands[key]);setStatus('Hazır logolar yüklendi ve Firebase\'e kaydedildi.')}
  catch(e){console.error(e);setStatus('Hazır logolar bu cihaza yüklendi; Firebase kaydı başarısız.')}
 }
 
@@ -192,12 +289,13 @@ async function firebaseLoadBrands(){
     localOnly.forEach(k => { brands[k] = local[k]; });
     mergeBuiltinLogos();
     saveBrands();
+    await migrateOldLogos(); // Firebase'deki eski renkli logolar ekranda siyah-beyaz olur
     const builtin = new Set(Object.values(BUILTIN_LOGOS));
     for(const k of localOnly){
       if(!builtin.has(local[k])){ try{ await firebaseBrandSave(k, local[k]); }catch(e){ console.error(e); } }
     }
 
-    setStatus("☁️ Firebase bağlı · " + Object.keys(brands).length + " logo kayıtlı.");
+    setStatus("Firebase bağlı, " + Object.keys(brands).length + " logo hazır.");
   }catch(e){
     console.error("Firebase okuma hatası:", e);
     setStatus("Firebase'e bağlanılamadı. Yerel kayıtlar kullanılabilir.");
@@ -212,7 +310,9 @@ function saveBrands(){localStorage.setItem('filamentBrands',JSON.stringify(brand
 async function migrateOldLogos(){
  const entries=Object.entries(brands);
  let changed=false;
+ const ready=new Set(Object.values(BUILTIN_LOGOS));
  for(const [name,data] of entries){
+  if(ready.has(data)) continue;
   if(!data || typeof data!=='string' || !data.startsWith('data:image/')) continue;
   try{
    const bw=await normalizeStoredLogo(data);
@@ -222,11 +322,25 @@ async function migrateOldLogos(){
  if(changed) localStorage.setItem('filamentBrands',JSON.stringify(brands));
  renderBrands(); refreshManualLogoSelect();
 }
+// Tuvali saf siyah-beyaz yapar. Açık renkli logolar kaybolmasın diye eşik gerekirse yükseltilir.
+function canvasToBW(c){
+ const x=c.getContext('2d'),d=x.getImageData(0,0,c.width,c.height),p=d.data;
+ const gray=i=>.299*p[i]+.587*p[i+1]+.114*p[i+2];
+ let ink=0,dark=0;
+ for(let i=0;i<p.length;i+=4){const g=gray(i);if(g<235)ink++;if(g<155)dark++}
+ const limit=dark<ink*.35?235:155;
+ for(let i=0;i<p.length;i+=4){p[i]=p[i+1]=p[i+2]=gray(i)<limit?0:255;p[i+3]=255}
+ x.putImageData(d,0,0);
+}
 function normalizeStoredLogo(data){
  return new Promise((resolve,reject)=>{
   const img=new Image();
   img.onload=()=>{
-   if(img.width===1000&&img.height===300){resolve(data);return} // zaten dönüştürülmüş
+   if(img.width===1000&&img.height===300){ // boyutu hazır; yalnızca renkleri düzelt
+    const c=document.createElement('canvas');c.width=1000;c.height=300;
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1000,300);x.drawImage(img,0,0);
+    canvasToBW(c);resolve(c.toDataURL('image/png'));return;
+   }
    const source=document.createElement('canvas');
    source.width=img.width; source.height=img.height;
    const sx=source.getContext('2d'); sx.fillStyle='#fff'; sx.fillRect(0,0,source.width,source.height);
@@ -245,8 +359,7 @@ function normalizeStoredLogo(data){
    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1000,300);
    const scale=Math.min(950/cw,270/ch),w=cw*scale,h=ch*scale;
    x.drawImage(source,minX,minY,cw,ch,(1000-w)/2,(300-h)/2,w,h);
-   const d=x.getImageData(0,0,1000,300),p=d.data;
-   for(let i=0;i<p.length;i+=4){const g=.299*p[i]+.587*p[i+1]+.114*p[i+2],v=g<155?0:255;p[i]=p[i+1]=p[i+2]=v;p[i+3]=255;}
+   canvasToBW(c);
    resolve(c.toDataURL('image/png'));
   };
   img.onerror=reject;img.src=data;
@@ -256,8 +369,9 @@ function normalizeStoredLogo(data){
 
 function refreshManualLogoSelect(){
  const s=document.getElementById("manualLogo"); if(!s)return;
- s.innerHTML='<option value="">Kayıtlı logo seçin…</option>'+
+ s.innerHTML='<option value="">Kendiliğinden bul</option>'+
  Object.keys(brands).map(k=>`<option value="${esc(k)}">${esc(k)}</option>`).join("");
+ document.getElementById('brandNames').innerHTML=Object.keys(brands).map(k=>`<option value="${esc(k)}">`).join('');
 }
 function addManualLabel(){
  const brand=document.getElementById("manualBrand").value.trim();
@@ -266,26 +380,31 @@ function addManualLabel(){
  const code=document.getElementById("manualCode").value.trim();
  const link=document.getElementById("manualLink").value.trim();
  const selected=document.getElementById("manualLogo").value;
- if(!brand||!product||!color){alert("Marka, ürün/seri ve renk zorunlu.");return}
+ if(!brand||!product||!color){notify("Marka, ürün/seri ve renk zorunlu.");return}
  let key=findBrand(brand);
  const logo=key?brands[key]:(selected?brands[selected]:null);
- if(!logo){alert("Bu marka için kayıtlı logo seçin veya önce Markalar/Logolar bölümünden kaydedin.");return}
+ if(!logo){notify("Bu marka için kayıtlı logo seçin veya önce Marka logoları bölümünden kaydedin.");return}
  rows.push({brand,product,color,code,link,logo});
- document.getElementById("count").textContent=`${rows.length} etiket · ${Math.ceil(rows.length/4)} sayfa`;
- setStatus("Manuel etiket listeye eklendi.");
+ setStatus("Etiket listeye eklendi.");
  preview();
 }
 function clearManualLabels(){
- rows=[];document.getElementById("pages").innerHTML="";
- document.getElementById("count").textContent="Manuel liste temizlendi.";
+ if(!rows.length)return;
+ if(!confirm(rows.length+' etiketin tamamı listeden silinsin mi?'))return;
+ rows=[];previewRun++;showEmpty();setStatus('Liste temizlendi.');
+ document.getElementById('fileName').textContent='veya dosyayı buraya sürükleyin';
+}
+function removeLabel(r){
+ rows=rows.filter(x=>x!==r);setStatus('Etiket listeden çıkarıldı.');
+ if(rows.length)preview();else{previewRun++;showEmpty()}
 }
 
 function renderBrands(){
  const el=document.getElementById('brandList'); el.innerHTML='';
  Object.entries(brands).forEach(([name,logo])=>{
   const d=document.createElement('div');d.className='brand';
-  d.innerHTML=`<img src="${logo}"><strong>${esc(name)}</strong><button class="danger x">Sil</button>`;
-  d.querySelector('button').onclick=()=>deleteBrand(name);
+  d.innerHTML=`<img src="${esc(logo)}" alt=""><span>${esc(name)}</span><button type="button" title="Logoyu sil" aria-label="${esc(name)} logosunu sil">×</button>`;
+  d.querySelector('button').onclick=()=>{if(confirm(name+' logosu bütün cihazlardan silinsin mi?'))deleteBrand(name)};
   el.appendChild(d);
  });
 }
@@ -299,11 +418,11 @@ async function deleteBrand(name){
 }
 async function saveBrand(){
  const name=document.getElementById('brandName').value.trim(), f=document.getElementById('logoFile').files[0];
- if(!name||!f){alert('Marka adı ve logo seçin.');return}
+ if(!name||!f){notify('Marka adı ve logo seçin.');return}
  const data=await imageBW(f); brands[name]=data; saveBrands();
- try{await firebaseBrandSave(name,data);setStatus("☁️ "+name+" logosu Firebase'e kaydedildi.");}
+ try{await firebaseBrandSave(name,data);setStatus(""+name+" logosu Firebase'e kaydedildi.");}
  catch(e){console.error(e);setStatus(name+" yerel olarak kaydedildi; Firebase Rules kontrol edilmeli.");}
- document.getElementById('brandName').value='';document.getElementById('logoFile').value='';
+ document.getElementById('brandName').value='';document.getElementById('logoFile').value='';document.getElementById('logoFileName').textContent='Logo görseli seç';
 }
 function imageBW(file){
  return new Promise((resolve,reject)=>{
@@ -342,12 +461,7 @@ function imageBW(file){
     const w=cw*scale, h=ch*scale;
     x.drawImage(source,minX,minY,cw,ch,(1000-w)/2,(300-h)/2,w,h);
 
-    const d=x.getImageData(0,0,1000,300), p=d.data;
-    for(let i=0;i<p.length;i+=4){
-     const g=.299*p[i]+.587*p[i+1]+.114*p[i+2];
-     const v=g<155?0:255;
-     p[i]=p[i+1]=p[i+2]=v; p[i+3]=255;
-    }
+   canvasToBW(c);
     resolve(c.toDataURL('image/png'));
    };
    img.onerror=reject; img.src=r.result;
@@ -355,40 +469,44 @@ function imageBW(file){
   r.onerror=reject; r.readAsDataURL(file);
  });
 }
-document.getElementById('excel').addEventListener('change',async e=>{
- const f=e.target.files[0];if(!f)return;document.getElementById('fileName').textContent=f.name;
+async function loadExcel(f){
+ if(!f)return;document.getElementById('fileName').textContent=f.name;
  const data=await f.arrayBuffer(), wb=XLSX.read(data,{type:'array'}), ws=wb.Sheets[wb.SheetNames[0]];
- const arr=XLSX.utils.sheet_to_json(ws,{header:1,defval:''}); if(!arr.length)return;
+ const arr=XLSX.utils.sheet_to_json(ws,{header:1,defval:''}); if(arr.length<2){notify('Dosyada etiket satırı bulunamadı. İlk satır başlık, altındakiler etiket olmalı.');return}
  const headers=arr[0].map(x=>norm(x)); const find=(...names)=>{let i=headers.findIndex(h=>names.includes(h));return i<0?null:i};
  const im=find('marka','brand'), ip=find('ürün / seri','ürün/seri','ürün','product','seri'), ic=find('renk','color'), ico=find('renk kodu','renk kod','color code'), il=find('ürün linki','ürün link','link','product link');
  rows=arr.slice(1).filter(r=>r.some(x=>String(x).trim())).map(r=>({brand:String(r[im??0]).trim(),product:String(r[ip??1]).trim(),color:String(r[ic??2]).trim(),code:String(r[ico??3]).trim(),link:String(r[il??4]).trim()}));
  rows.forEach(r=>{let key=findBrand(r.brand);r.logo=key?brands[key]:null});
  const missing=[...new Set(rows.filter(r=>!r.logo).map(r=>r.brand))];
- document.getElementById('count').textContent=`${rows.length} etiket okundu · ${missing.length} yeni marka`;
- if(missing.length){openMapping(missing)} else {document.getElementById('status').textContent='Tüm markalar otomatik eşleştirildi.';preview()}
-});
+ updateCount();
+ if(missing.length){setStatus(missing.length+' marka için logo seçilmeli.');preview();openMapping(missing)} else {document.getElementById('status').textContent='Tüm markalar otomatik eşleştirildi.';preview()}
+}
+const excelInput=document.getElementById('excel'),drop=document.getElementById('drop');
+async function takeExcel(f){try{await loadExcel(f)}catch(e){console.error(e);notify('Dosya okunamadı. .xlsx, .xls veya .csv dosyası seçin.')}}
+excelInput.addEventListener('change',async()=>{await takeExcel(excelInput.files[0]);excelInput.value=''});
+['dragover','dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.toggle('over',t==='dragover');if(t==='drop')takeExcel(e.dataTransfer.files[0])}));
+document.getElementById('logoFile').addEventListener('change',e=>{document.getElementById('logoFileName').textContent=e.target.files[0]?.name||'Logo görseli seç'});
+document.getElementById('mapping').addEventListener('change',e=>{if(e.target.type==='file')e.target.previousElementSibling.textContent=e.target.files[0]?.name||'Yeni görsel'});
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function selectTab(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on})}
+tabs.forEach((t,i)=>{t.onclick=()=>selectTab(t);t.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[1-i];selectTab(n);n.focus()}}});
+document.getElementById('ruler').innerHTML=Array.from({length:60},(_,i)=>`<i>${i||''}</i>`).join('');
 function openMapping(names){
  pendingMappings={};const el=document.getElementById('mapping');el.innerHTML='';
  names.forEach(n=>{
-  const wrap=document.createElement('div');wrap.style.margin='14px 0';
+  const wrap=document.createElement('div');wrap.className='map';
   const opts=Object.keys(brands).map(k=>`<option value="${esc(k)}">${esc(k)}</option>`).join('');
-  wrap.innerHTML=`<strong>${esc(n)}</strong><div class="row" style="margin-top:6px"><select data-brand="${esc(n)}"><option value="">Logo seçin…</option>${opts}</select><label class="filebtn" style="text-align:center">Yeni logo<input type="file" accept="image/*" data-upload="${esc(n)}"></label></div>`;
+  wrap.innerHTML=`<strong>${esc(n)}</strong><div><select data-brand="${esc(n)}" aria-label="${esc(n)} için kayıtlı logo"><option value="">Logo seçin…</option>${opts}</select><label class="pick plain"><span>Yeni görsel</span><input type="file" accept="image/*" data-upload="${esc(n)}"></label></div>`;
   el.appendChild(wrap)
- });document.getElementById('brandModal').classList.add('open')
+ });document.getElementById('brandModal').showModal()
 }
-function closeMapping(){document.getElementById('brandModal').classList.remove('open')}
+function closeMapping(){document.getElementById('brandModal').close()}
 async function applyMappings(){
  const mapped=[];
  const sels=[...document.querySelectorAll('#mapping select')], ups=[...document.querySelectorAll('#mapping input[type=file]')];
  for(const s of sels){const brand=s.dataset.brand, f=ups.find(x=>x.dataset.upload===brand)?.files[0]; if(f){brands[brand]=await imageBW(f)} else if(s.value){brands[brand]=brands[s.value]} else continue; mapped.push(brand)}
  saveBrands(); rows.forEach(r=>{let k=findBrand(r.brand);r.logo=k?brands[k]:null});closeMapping();document.getElementById('status').textContent='Marka eşleştirmeleri tamamlandı.';preview();
  for(const b of mapped){try{await firebaseBrandSave(b,brands[b])}catch(e){console.error(e);setStatus('Eşleştirme bu cihaza kaydedildi; Firebase kaydı başarısız.')}}
-}
-function fitPreviewText(el, minMm, maxMm, maxWidthPx){
- let size=maxMm;
- el.style.fontSize=size+"mm";
- el.style.letterSpacing="0";
- while(el.scrollWidth>maxWidthPx && size>minMm){size-=0.1;el.style.fontSize=size.toFixed(1)+"mm";}
 }
 function escXml(v){return String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 function fitSvgText(text,maxWidthMm,baseMm,minMm,weight){
@@ -423,99 +541,30 @@ function makeLabelSVG(r,qr){
  ${q}</svg>`;
 }
 function svgToDataURL(svg){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);}
-function makeLabel(r){
- const d=document.createElement('div');d.className='label';
- const img=document.createElement('img');img.className='labelSvg';d.appendChild(img);
- qrDataURL(r.link).then(q=>img.src=svgToDataURL(makeLabelSVG(r,q)));
- return d;
-}
-
+let previewRun=0;
 async function preview(){
- if(!rows.length){alert('Önce Excel yükleyin veya manuel olarak etiket ekleyin.');return}
- const pages=document.getElementById('pages');pages.innerHTML='';
- const total=Math.ceil(rows.length/4);
+ if(!rows.length){notify('Önce Excel yükleyin veya elle etiket ekleyin.');return}
+ const run=++previewRun, list=[...rows], total=Math.ceil(list.length/4), out=document.createDocumentFragment();
  for(let pn=0;pn<total;pn++){
-  const page=document.createElement('div');page.className='page';
-  for(const r of rows.slice(pn*4,pn*4+4)){
+  const sheet=document.createElement('div');sheet.className='sheet';
+  const page=document.createElement('div');page.className='page';sheet.appendChild(page);
+  for(const r of list.slice(pn*4,pn*4+4)){
    const wrap=document.createElement('div');wrap.className='label';
-   const img=document.createElement('img');img.className='labelSvg';wrap.appendChild(img);page.appendChild(wrap);
-   const q=await qrDataURL(r.link);img.src=svgToDataURL(makeLabelSVG(r,q));
+   const img=document.createElement('img');img.className='labelSvg';img.alt=[r.brand,r.product,r.color].join(', ');
+   const del=document.createElement('button');del.type='button';del.textContent='×';del.title='Etiketi çıkar';del.setAttribute('aria-label',img.alt+' etiketini çıkar');del.onclick=()=>removeLabel(r);
+   wrap.append(img,del);page.appendChild(wrap);
+   const q=await qrDataURL(r.link);if(run!==previewRun)return;
+   img.src=svgToDataURL(makeLabelSVG(r,q));
   }
-  pages.appendChild(page);
+  const cap=document.createElement('p');cap.textContent=`Sayfa ${pn+1} / ${total}`;sheet.appendChild(cap);out.appendChild(sheet);
  }
- document.getElementById('count').textContent=`${rows.length} etiket · ${total} sayfa`;
+ const pages=document.getElementById('pages');pages.classList.remove('empty');pages.replaceChildren(out);
+ updateCount();
 }
 function downloadTemplate(){
  const ws=XLSX.utils.aoa_to_sheet([['Marka','Ürün / Seri','Renk','Renk Kodu','Ürün Linki'],['Flashforge','HS PLA','Mor','','https://ornek.com/urun'],['Flashforge','HS PLA','Beyaz','','https://ornek.com/urun']]);
  ws['!cols']=[{wch:20},{wch:20},{wch:18},{wch:15},{wch:55}];
  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Etiketler');XLSX.writeFile(wb,'filament-etiket-sablonu.xlsx')
-}
-function makeQRDataURL(text){
- return new Promise((resolve,reject)=>{
-  if(!text){resolve(null);return}
-  const holder=document.createElement('div');
-  holder.style.position='fixed';holder.style.left='-10000px';holder.style.top='-10000px';
-  holder.style.width='180px';holder.style.height='180px';
-  holder.style.background='#fff';
-  document.body.appendChild(holder);
-  try{
-   new QRCode(holder,{text:String(text),width:180,height:180,correctLevel:QRCode.CorrectLevel.M});
-   let tries=0;
-   const check=()=>{
-    const canvas=holder.querySelector('canvas');
-    if(canvas && canvas.width>0 && canvas.height>0){
-     try{const data=canvas.toDataURL('image/png');holder.remove();resolve(data);return}catch(e){}
-    }
-    if(++tries<40){setTimeout(check,25);return}
-    const img=holder.querySelector('img');
-    if(img && img.src){const data=img.src;holder.remove();resolve(data);return}
-    holder.remove();resolve(null);
-   };
-   setTimeout(check,20);
-  }catch(e){holder.remove();reject(e)}
- });
-}
-
-
-function drawUnicodeText(text,opt){
- return new Promise(resolve=>{
-  const scale=12;
-  const boxW=Math.round((opt.boxWidth||30)*scale);
-  const boxH=Math.round((opt.boxHeight||6)*scale);
-  const c=document.createElement('canvas');c.width=boxW;c.height=boxH;
-  const ctx=c.getContext('2d');
-  const family='Arial, "Segoe UI", sans-serif';
-  const weight=opt.weight||'400';
-  const value=String(text||'').trim();
-  let px=Math.round((opt.fontSize||9)*scale);
-  const maxTextW=boxW-4*scale;
-  ctx.textBaseline='middle';ctx.textAlign='left';
-  ctx.font=`${weight} ${px}px ${family}`;
-  while(ctx.measureText(value).width>maxTextW && px>12){
-   px-=1;ctx.font=`${weight} ${px}px ${family}`;
-  }
-
-  let lines=[value];
-  if(ctx.measureText(value).width>maxTextW){
-   const words=value.split(/\s+/).filter(Boolean);lines=[];let line='';
-   for(const word of words){
-    const test=line?line+' '+word:word;
-    if(ctx.measureText(test).width<=maxTextW)line=test;
-    else{if(line)lines.push(line);line=word;}
-   }
-   if(line)lines.push(line);
-  }
-
-  ctx.clearRect(0,0,boxW,boxH);
-  ctx.fillStyle=opt.color||'#000';
-  ctx.font=`${weight} ${px}px ${family}`;
-  ctx.textBaseline='middle';ctx.textAlign='left';
-  const lh=Math.min(px*1.05,boxH/Math.max(1,lines.length));
-  const total=lh*lines.length;
-  lines.forEach((line,i)=>ctx.fillText(line,2*scale,boxH/2-total/2+lh*(i+.5)));
-
-  resolve({data:c.toDataURL('image/png'),w:boxW/scale,h:boxH/scale});
- });
 }
 async function svgToPngData(svg){
  return new Promise((resolve,reject)=>{
@@ -525,10 +574,12 @@ async function svgToPngData(svg){
  });
 }
 async function createPDF(){
+ const btn=document.getElementById('pdfBtn');
  try{
-  if(!rows.length){alert('Önce Excel yükleyin veya manuel olarak etiket ekleyin.');return}
-  if(rows.some(r=>!r.logo)){alert('Logo eşleştirmesi tamamlanmamış.');return}
-  if(!window.jspdf?.jsPDF){alert('PDF motoru yüklenemedi. Sayfayı yenileyin.');return}
+  if(!rows.length){notify('Önce Excel yükleyin veya elle etiket ekleyin.');return}
+  if(rows.some(r=>!r.logo)){const m=[...new Set(rows.filter(r=>!r.logo).map(r=>r.brand))];notify('PDF için eksik logoları seçin.');openMapping(m);return}
+  if(!window.jspdf?.jsPDF){notify('PDF motoru yüklenemedi. Sayfayı yenileyin.');return}
+  btn.disabled=true;btn.textContent='PDF hazırlanıyor…';
   const {jsPDF}=window.jspdf,pdf=new jsPDF({orientation:'p',unit:'mm',format:[100,100],compress:true});
   for(let p=0;p<rows.length;p+=4){
    if(p)pdf.addPage([100,100],'p');
@@ -540,9 +591,11 @@ async function createPDF(){
   }
   const blob=pdf.output('blob'),url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download='filament-numune-etiketleri.pdf';document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),2000);setStatus('✅ PDF hazırlandı ve indirildi.');
- }catch(err){console.error(err);setStatus('❌ PDF oluşturulamadı.');alert('PDF oluşturulurken hata oluştu: '+(err?.message||err));}
+  setTimeout(()=>URL.revokeObjectURL(url),2000);setStatus('PDF oluşturuldu ve indirildi.');
+ }catch(err){console.error(err);setStatus('PDF oluşturulamadı.');notify('PDF oluşturulurken hata oluştu: '+(err?.message||err));}
+ finally{btn.disabled=false;btn.textContent='PDF oluştur'}
 }
+showEmpty();
 mergeBuiltinLogos();
 saveBrands();
 migrateOldLogos().then(firebaseLoadBrands);
